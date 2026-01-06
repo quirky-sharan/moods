@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bored</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:#0f0f10; /* Apple-style near-black */
+  font-family:"Plus Jakarta Sans", sans-serif;
+  color:rgba(255,255,255,.55);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:default;
+  opacity: 20%;
+}
+
+/* Main Title */
+h1{
+  font-size:48px;
+  font-weight:300;
+  letter-spacing:.6px;
+  margin-bottom:16px;
+}
+
+/* Sub Instruction */
+p{
+  font-size:14px;
+  font-weight:400;
+  opacity:.45;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Bored</h1>
+<p>Tap anywhere, then say “I want to feel {mood}”</p>
+
+<!-- Voice Control -->
+<script src="voice.js"></script>
+
+</body>
+</html>

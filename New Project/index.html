@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Interface</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------------- RESET ---------------- */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: Poppins, sans-serif;
+      background: #0a0a0a;
+      overflow-x: hidden;
+      color:#fff;
+      position: relative;
+    }
+
+    /* ---------------- BACKGROUND BLOBS ---------------- */
+    .background-blobs { position:absolute; width:100%; height:100%; top:0; left:0; overflow:hidden; z-index:0; }
+    .blob {
+      position:absolute;
+      width: var(--size);
+      height: var(--size);
+      background: var(--color);
+      border-radius:50%;
+      filter: blur(120px);
+      transform: translate(var(--x), var(--y)) scale(1);
+      animation: floatBlob 20s ease-in-out infinite alternate;
+    }
+    @keyframes floatBlob {
+      0% { transform: translate(var(--x), var(--y)) scale(1); }
+      50% { transform: translate(calc(var(--x) + 30px), calc(var(--y) + 40px)) scale(1.05); }
+      100% { transform: translate(calc(var(--x) - 20px), calc(var(--y) - 30px)) scale(0.95); }
+    }
+
+    /* ---------------- MOUSE TRAIL ---------------- */
+    .trail-dot {
+      position:absolute; width:12px; height:12px; border-radius:50%;
+      background: rgba(44,124,255,0.7);
+      pointer-events:none; transform:translate(-50%,-50%);
+      filter: blur(3px);
+      z-index:1;
+    }
+
+    /* ---------------- MOOD BUTTONS ---------------- */
+    .mood-section {
+      min-height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:80px; position:relative; z-index:2;
+    }
+    .center { display:flex; flex-wrap:wrap; gap:32px; justify-content:center; }
+    button {
+      width: 150px; height:54px; position:relative; background:none; border:none; cursor:pointer;
+      animation: floatUp 1.5s ease-out forwards;
+    }
+    .top {
+      width:100%; height:100%; background: linear-gradient(145deg,#2c7cff,#69a1ff);
+      color:white; display:flex; align-items:center; justify-content:center; border-radius:7mm;
+      box-shadow:0 6px 20px rgba(44,124,255,0.3);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .top:hover { transform: translateY(-6px) scale(1.08); box-shadow:0 18px 35px rgba(44,124,255,0.5); background: linear-gradient(145deg,#1a64ff,#80b0ff); }
+    .bottom { position:absolute; width:100%; height:100%; background: rgba(229,229,199,0.15); top:10px; left:0; border-radius:7mm; z-index:-1; }
+    button::before { content:""; position:absolute; width:calc(100%+2px); height:100%; top:14px; left:-1px; background: rgba(44,124,255,0.2); border-radius:7mm; z-index:-2; }
+    @keyframes floatUp { 0% { transform: translateY(40px); opacity:0; } 100% { transform: translateY(0); opacity:1; } }
+
+    /* ---------------- SCROLL HINT ---------------- */
+    .scroll-hint {
+      color: #69a1ff; font-size:18px; margin-top:50px; opacity:0.7;
+      animation: hintPulse 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes hintPulse { 0% { transform: translateY(0); opacity:0.6; } 100% { transform: translateY(10px); opacity:1; } }
+
+    /* ---------------- STACKED CARDS ---------------- */
+    .stack-area { width:100%; min-height:250vh; display:flex; background:linear-gradient(to bottom,#0f0f0f,#1a1a1a); position:relative; z-index:2; }
+    .left,.right { flex-basis:50%; height:100vh; position:sticky; top:0; }
+    .left { display:flex; flex-direction:column; justify-content:center; padding-left:80px; }
+    .title { font-size: 72px; font-weight:700; line-height:78px; color:#69a1ff; }
+    .sub-title { font-size:16px; color:#ccc; margin-top:20px; }
+    .sub-title button { margin-top:20px; background:#2c7cff; color:white; border-radius:12px; padding:12px 24px; font-size:14px; cursor:pointer; border:none; transition:0.3s; }
+    .sub-title button:hover { background:#1a64ff; }
+
+    .card {
+      width:350px; height:350px; border-radius:25px; position:absolute; top:calc(50% - 175px); left:calc(50% - 175px);
+      padding:35px; display:flex; flex-direction:column; justify-content:space-between;
+      transition:0.5s ease-in-out;
+      box-shadow:0 15px 30px rgba(44,124,255,0.3);
+      backdrop-filter: blur(8px);
+    }
+    .card:nth-child(1){background:rgba(64,122,255,0.7);}
+    .card:nth-child(2){background:rgba(221,62,88,0.7);}
+    .card:nth-child(3){background:rgba(186,113,245,0.7);}
+    .card:nth-child(4){background:rgba(247,92,208,0.7);}
+
+    .sub { font-size:20px; font-weight:700; color:white; }
+    .content { font-size:40px; font-weight:700; line-height:48px; color:white; }
+
+    .away { transform-origin: bottom left; transform: translateY(-120vh) rotate(-48deg);}
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND BLOBS -->
+  <div class="background-blobs">
+    <div class="blob" style="--size:250px; --x:10%; --y:20%; --color:rgba(100,180,255,0.25)"></div>
+    <div class="blob" style="--size:180px; --x:70%; --y:15%; --color:rgba(100,180,255,0.2)"></div>
+    <div class="blob" style="--size:220px; --x:40%; --y:70%; --color:rgba(100,180,255,0.3)"></div>
+  </div>
+
+  <!-- MOUSE TRAIL -->
+  <script>
+    const dots=[];
+    const cursor={x:0,y:0};
+    const trailCount=40;
+    for(let i=0;i<trailCount;i++){
+      const dot=document.createElement("div");
+      dot.className="trail-dot";
+      document.body.appendChild(dot);
+      dots.push(dot);
+    }
+    document.addEventListener("mousemove", e => { cursor.x=e.clientX; cursor.y=e.clientY; });
+    function drawTrail(){
+      let x=cursor.x; let y=cursor.y;
+      dots.forEach((dot,index)=>{
+        const nextDot=dots[index+1]||dots[0];
+        dot.style.left=x+"px"; dot.style.top=y+"px";
+        x+= (nextDot.offsetLeft-dot.offsetLeft)*0.5;
+        y+= (nextDot.offsetTop-dot.offsetTop)*0.5;
+      });
+      requestAnimationFrame(drawTrail);
+    }
+    drawTrail();
+  </script>
+
+  <!-- MOOD BUTTONS -->
+  <section class="mood-section">
+    <div class="center">
+  <a href="calm.html">
+    <button><div class="top">Calm</div><div class="bottom"></div></button>
+  </a>
+
+  <a href="anger.html">
+    <button><div class="top">Anger</div><div class="bottom"></div></button>
+  </a>
+
+  <a href="anxious.html">
+    <button><div class="top">Anxious</div><div class="bottom"></div></button>
+  </a>
+
+  <a href="sad.html">
+    <button><div class="top">Sad</div><div class="bottom"></div></button>
+  </a>
+
+  <a href="happy.html">
+    <button><div class="top">Happy</div><div class="bottom"></div></button>
+  </a>
+
+  <a href="bored.html">
+    <button><div class="top">Bored</div><div class="bottom"></div></button>
+  </a>
+</div>
+
+    <div class="scroll-hint">⬇ Scroll down ⬇</div>
+  </section>
+
+  <!-- STACKED CARDS -->
+  <section class="stack-area">
+    <div class="left">
+      <div class="title">Our Website</div>
+      <div class="sub-title">
+        Feel the moods, not just see or read them.
+        <br />
+        <button><div class="top">See More Details</div><div class="bottom"></div></button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div class="sub">Simplified</div>
+        <div class="content">Complex moods felt easily</div>
+      </div>
+      <div class="card">
+        <div class="sub">UI</div>
+        <div class="content">Premium feel throught</div>
+      </div>
+      <div class="card">
+        <div class="sub">Aim</div>
+        <div class="content">Visual emotion</div>
+      </div>
+      <div class="card">
+        <div class="sub">Contant us</div>
+        <div class="content">XXXXXXXXXX</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // STACKED CARD SCROLL LOGIC
+    const cards=document.querySelectorAll(".card");
+    const stackArea=document.querySelector(".stack-area");
+
+    function rotateCards(){
+      let angle=0;
+      cards.forEach((card,index)=>{
+        if(card.classList.contains("away")){
+          card.style.transform="translateY(-120vh) rotate(-48deg)";
+        } else {
+          card.style.transform=`rotate(${angle}deg)`;
+          angle-=10;
+          card.style.zIndex=cards.length-index;
+        }
+      });
+    }
+    rotateCards();
+
+    window.addEventListener("scroll",()=>{
+      const distance=window.innerHeight*0.5;
+      const topVal=stackArea.getBoundingClientRect().top;
+      const index=Math.floor(-1*(topVal/distance+1));
+      cards.forEach((card,i)=>{ card.classList.toggle("away",i<=index); });
+      rotateCards();
+    });
+  </script>
+
+</body>
+</html>

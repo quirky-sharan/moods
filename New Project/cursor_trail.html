@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cursor Trail Working</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: rgb(18, 15, 15); /* dark background */
+    cursor: none; /* hide default cursor */
+    overflow: hidden;
+  }
+
+  .trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(150, 200, 250, 0.6);
+    filter: blur(4px);
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s linear;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<script>
+  // Number of trail dots
+  const trailCount = 30;
+  const dots = [];
+
+  // Create dots
+  for (let i = 0; i < trailCount; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'trail';
+    document.body.appendChild(dot);
+    dots.push({el: dot, x: window.innerWidth / 2, y: window.innerHeight / 2});
+  }
+
+  let mouse = {x: window.innerWidth / 2, y: window.innerHeight / 2};
+
+  // Track mouse
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  // Animate dots
+  function animate() {
+    let x = mouse.x;
+    let y = mouse.y;
+
+    dots.forEach((dot, i) => {
+      dot.x += (x - dot.x) * 0.25; // lag effect
+      dot.y += (y - dot.y) * 0.25;
+
+      dot.el.style.transform = `translate(${dot.x}px, ${dot.y}px)`;
+
+      // fade out tail
+      dot.el.style.opacity = 0.6 - (i * 0.02);
+
+      x = dot.x;
+      y = dot.y;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+</body>
+</html>

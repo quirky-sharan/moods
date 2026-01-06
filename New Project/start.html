@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afterfeel</title>
+
+    <!-- Google Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===== GLOBAL FIXES ===== */
+      * {
+        user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+      }
+
+      img {
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        background: rgb(245, 247, 245);
+        font-family: Poppins;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ===== TITLE ===== */
+      .page-title {
+        margin-top: 40px;
+        font-size: 28px;
+        font-weight: 500;
+        color: rgb(90, 95, 100); /* Apple-style soft gray */
+        letter-spacing: -0.2px;
+        text-align: center;
+      }
+
+      /* ===== CENTER AREA ===== */
+      .center {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ===== CUBE ===== */
+      .cube-container {
+        width: 220px;
+        height: 220px;
+        perspective: 1400px;
+        transform-style: preserve-3d;
+      }
+
+      .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.25s ease;
+        cursor: grab;
+        will-change: transform;
+      }
+
+      .side {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        padding: 18px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        background: rgb(28, 30, 32);
+        color: rgb(230, 230, 230);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .front  { transform: rotateY(0deg) translateZ(110px); }
+      .back   { transform: rotateY(180deg) translateZ(110px); }
+      .left   { transform: rotateY(-90deg) translateZ(110px); }
+      .right  { transform: rotateY(90deg) translateZ(110px); }
+      .top    { transform: rotateX(90deg) translateZ(110px); }
+      .bottom { transform: rotateX(-90deg) translateZ(110px); }
+
+      /* Shadow */
+      .cube-container::before {
+        content: "";
+        position: absolute;
+        bottom: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px;
+        height: 160px;
+        background: rgba(0, 0, 0, 0.15);
+        filter: blur(35px);
+        border-radius: 50%;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        font-size: 20px;
+        background-image: linear-gradient(
+          to right,
+          rgb(150, 210, 200),
+          rgb(180, 215, 255)
+        );
+        color: transparent;
+        -webkit-background-clip: text;
+      }
+
+      .logo span {
+        margin-right: 6px;
+      }
+
+      .profile {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .head img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+
+      .title {
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .content {
+        font-size: 11px;
+        line-height: 16px;
+        color: rgb(190, 190, 190);
+      }
+
+      /* ENTER BUTTON */
+      a {
+        font-size: 14px;
+        background: rgb(240, 242, 240);
+        color: rgb(30, 30, 30);
+        padding: 8px 18px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 500;
+        pointer-events: auto;
+      }
+
+      ul {
+        padding-left: 18px;
+        margin: 0;
+      }
+
+      li {
+        font-size: 11px;
+        color: rgb(200, 200, 200);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TITLE -->
+    <div class="page-title">
+      It's a cube — try rotating it by dragging your mouse
+    </div>
+
+    <!-- CUBE -->
+    <div class="center">
+      <div class="cube-container">
+        <div class="cube">
+          <div class="side front">
+            <div class="logo">
+              <span class="material-icons-outlined">polymer</span>
+              Afterfeel
+            </div>
+          </div>
+
+          <div class="side back">
+            <div class="profile">
+              <div class="head">
+                <div class="title">By Sharan Soni</div>
+                <img src="../images/avatar 2.png" draggable="false" />
+              </div>
+              <div class="content">
+                A study of emotion<br />
+                through motion & absence.
+              </div>
+            </div>
+          </div>
+
+          <div class="side left">
+            <div>
+              <div class="title">About</div>
+              <div class="content">
+                Experience moods without visuals.<br />
+                Feel, don’t observe.
+              </div>
+            </div>
+          </div>
+
+          <div class="side right">
+            <a href="index.html">Enter</a>
+          </div>
+
+          <div class="side top">
+            <div class="title">Non operational functions are up ahead</div>
+          </div>
+
+          <div class="side bottom">
+            <div>
+              <div class="title">Moods</div>
+              <ul>
+                <li>Calm</li>
+                <li>Anger</li>
+                <li>Anxiety</li>
+                <li>Sad</li>
+                <li>Happy</li>
+                <li>Bored</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const cube = document.querySelector(".cube");
+      let isDown = false;
+      let startX = 0, startY = 0;
+      let rotX = 0, rotY = 0;
+
+      cube.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        isDown = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        cube.style.cursor = "grabbing";
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        rotX -= dy * 0.3;
+        rotY += dx * 0.3;
+
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      document.addEventListener("mouseup", () => {
+        isDown = false;
+        cube.style.cursor = "grab";
+      });
+    </script>
+  </body>
+</html>
